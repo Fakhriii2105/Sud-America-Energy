@@ -1,0 +1,1032 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+
+:root {
+  /* ================= PRIMARY ================= */
+  --green-primary: #1f7a5c;      /* Amazon / Andean Green */
+  --green-dark: #155e4b;         /* Depth & authority */
+  --green-soft: #e6f4ef;         /* Soft tropical bg */
+
+  /* ================= NEUTRAL ================= */
+  --slate-900: #0b1f2a;          /* Deep Pacific Navy */
+  --slate-700: #1e3a4c;
+  --slate-500: #4b6b7c;
+
+  --gray-100: #f7faf9;
+  --gray-200: #e2e8e6;
+  --gray-300: #cfd8d3;
+
+  /* ================= ENERGY ACCENT ================= */
+  --heat-orange: #c2410c;        
+  --heat-soft: #fff4cc;
+
+  /* ================= BASE ================= */
+  --white: #ffffff;
+  --black: #000000;
+
+  /* ================= SHADOW ================= */
+  --shadow-soft: 0 10px 32px rgba(0,0,0,0.07);
+  --shadow-strong: 0 28px 64px rgba(0,0,0,0.14);
+}
+
+
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+  color: #0f172a;
+}
+
+/* NAVBAR */
+/* ================================
+   NAVBAR WRAPPER
+================================ */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+
+  background: transparent;
+  transition:
+    transform 0.35s ease,
+    background 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+/* navbar hidden state */
+.navbar.hide {
+  transform: translateY(-100%);
+  transition:
+    transform 0.35s ease,
+    background 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+/* Navbar ketika solid */
+.navbar.solid {
+  background: #ffffff;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+}
+
+/* ================================
+   NAVBAR INNER
+================================ */
+.nav-inner {
+  max-width: 1280px;
+  height: 80px;
+  margin: 0 auto;
+  padding: 0 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* ================================
+   LOGO
+================================ */
+.logo {
+  font-size: 24px;
+  font-weight: 500;
+  color: #ffffff;
+  transition: color 0.3s ease;
+}
+
+.logo-img{
+  padding-top: 16px;
+  height: 90px;
+}
+
+/* Logo saat navbar solid */
+.navbar.solid .logo-img {
+  content: url("../img/logo-dark.png");
+}
+
+/* ================================
+   NAV MENU
+================================ */
+.nav-menu ul {
+  display: flex;
+  gap: 36px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-menu li {
+  font-weight: 400;
+  cursor: pointer;
+  color: #ffffff;
+  transition: color 0.3s ease;
+  text-transform: uppercase;
+}
+
+/* Hover default */
+.nav-menu li:hover {
+  color: var(--heat-orange);
+}
+
+/* ================================
+   NAV MENU – SOLID STATE
+================================ */
+.navbar.solid .nav-menu li {
+  color: var(--black);
+}
+
+.navbar.solid .nav-menu li:hover {
+  color: var(--heat-orange);
+}
+
+
+/* MEGA MENU */
+.mega-menu {
+  position: fixed;
+  top: 80px;
+  left: 0;
+  width: 100vw;
+  height: 360px;
+  background: #ffffff;
+
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-12px);
+  transition: all 0.3s ease;
+  z-index: 900;
+
+  box-shadow: 0 30px 60px rgba(0,0,0,0.12);
+}
+
+.mega-menu.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+/* PANEL */
+.mega-panel {
+  display: none;
+  height: 100%;
+}
+
+.mega-panel.active {
+  display: flex;
+}
+
+/* LEFT / RIGHT */
+.mega-left {
+  width: 45%;
+  background: #fff;
+}
+
+.mega-right {
+  width: 55%;
+  padding: 64px 80px;
+}
+
+.mega-right h4 {
+  margin-bottom: 20px;
+}
+
+.mega-right ul {
+  list-style: none;
+}
+
+.mega-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(180px, 1fr));
+  column-gap: 48px;
+  row-gap: 16px;
+  list-style: none;
+}
+
+.mega-grid li a {
+  display: block;
+  padding: 6px 0;
+  text-decoration: none;
+  color: var(--slate-700);
+  transition: color 0.25s ease;
+}
+
+.mega-grid li a:hover {
+  color: var(--heat-orange);
+}
+
+/* HERO SLIDER */
+.hero-slider {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* SLIDE */
+.slide {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+.slide.active {
+  opacity: 1;
+  z-index: 1;
+}
+
+/* OVERLAY */
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0,0,0,0.2),
+    rgba(0,0,0,0.85)
+  );
+}
+
+/* CONTENT */
+.hero-content {
+  position: relative;
+  height: 100%;
+  max-width: 900px;
+  padding: 0 80px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.hero-content h1 {
+  font-family: 'Inter', sans-serif;
+  font-size: 60px;
+  color: #fff;
+  margin-bottom: 24px;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.hero-content h1 span{
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.hero-content h1 span:hover{
+    color: var(--heat-orange);
+}
+
+.hero-content p {
+  font-size: 15px;
+  color: rgba(255,255,255,0.8);
+  margin-bottom: 20px;
+}
+
+.arrow-btn {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  text-decoration: none;
+  color: var(--white);
+}
+
+.progress-ring {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-90deg);
+}
+
+.progress-ring__circle {
+  stroke-dasharray: 163;
+  stroke-dashoffset: 163;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.6s ease;
+}
+
+.arrow-btn:hover .progress-ring__circle {
+  stroke-dashoffset: 0;
+}
+
+.arrow-btn:hover .arrow {
+  transform: translateX(4px);
+}
+
+/* PROGRESS */
+.hero-progress {
+  position: absolute;
+  bottom: 40px;
+  left: 80px;
+  right: 80px;
+  display: flex;
+  gap: 24px;
+  z-index: 2;
+}
+
+.progress-item {
+  flex: 1;
+  cursor: pointer;
+}
+
+.progress-item span {
+  display: block;
+  font-size: 12px;
+  color: rgba(255,255,255,0.7);
+  margin-bottom: 8px;
+  transition: all 0.3s ease;
+}
+
+.progress-item span:hover{
+  color: var(--heat-orange);
+}
+
+.bar {
+  height: 3px;
+  background: rgba(255,255,255,0.2);
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(
+  90deg,
+  var(--heat-soft),
+  var(--heat-orange)
+);
+}
+
+.company-overview {
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr;    
+  gap: 60px;
+  padding: 140px 12%;
+  background: var(--gray-100);
+  color: var(--black);
+  align-items: start;
+}
+
+/* Divider */
+.overview-divider {
+    width: 1px;
+    background: rgba(194, 65, 12);
+    height: 100%;
+}
+
+/* Left & Right blocks */
+.company-overview h2 {
+    font-size: 15px;
+    font-weight: 500;
+    margin-bottom: 20px;
+    color: var(--black);
+    letter-spacing: 0.25rem;
+}
+
+.company-overview p {
+    font-size: 20px;
+    line-height: 1.7;
+    opacity: 0.9;
+    max-width: 90%;
+}
+
+.ovr-extend {
+    padding: 120px 80px;
+    background: var(--gray-100);
+    color: white;
+    margin-bottom: 75px;
+}
+
+/* GRID */
+.ovr-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 35px;
+}
+
+/* CARD BASE */
+.ovr-card {
+    position: relative;
+    height: 475px;
+    border-radius: 13px;      /* radius lebih keras */
+    overflow: hidden;        /* penting agar overlay mengikuti radius */
+    cursor: pointer;
+}
+
+/* IMAGE */
+.ovr-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: scale .4s ease;
+}
+
+/* OVERLAY */
+.ovr-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to bottom,
+        rgba(0,0,0,0.25),
+        rgba(0,0,0,0.75)
+    );
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding: 25px;
+    transition: background .35s ease;
+}
+
+.ovr-overlay h3 {
+    font-size: 20px;
+    margin: 0;
+    margin-top: 15px;
+    font-weight: 500;
+}
+
+.ovr-overlay p {
+    font-size: 15px;
+    opacity: 0.9;
+    margin: 0;
+}
+
+.ovr-label{
+  margin-bottom: 20px;
+  letter-spacing: 1.7px;
+}
+
+/* ARROW BUTTON */
+/* ARROW BUTTON BASE */
+.ovr-arrow-btn {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  text-decoration: none;
+  color: #fff;
+
+  margin-top: auto;      /* ke bawah */
+  align-self: flex-end;  /* ke kanan */
+}
+
+/* ICON ARROW */
+.ovr-arrow {
+  position: relative;
+  z-index: 2;
+  font-size: 20px;
+  transition: transform .35s ease;
+}
+
+/* RING */
+.ovr-progress-ring {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-90deg);
+}
+
+.ovr-progress-ring__circle {
+  stroke-dasharray: 163;
+  stroke-dashoffset: 163;
+  stroke-linecap: round;
+  transition: stroke-dashoffset .6s ease;
+}
+
+/* HOVER ANIMATION */
+.ovr-arrow-btn:hover .ovr-progress-ring__circle {
+  stroke-dashoffset: 0;
+}
+
+.ovr-arrow-btn:hover .ovr-arrow {
+  transform: translateX(4px);
+}
+
+
+.ovr-arrow-btn:hover .arrow {
+  transform: translateX(4px);
+}
+
+/* HOVER EFFECT */
+.ovr-card:hover img {
+    scale: 1.08;
+}
+
+.ovr-card:hover .achv-overlay {
+    background: linear-gradient(
+        to bottom,
+        rgba(0,0,0,0.15),
+        rgba(0,0,0,0.9)
+    );
+}
+
+/* HERO SECTION */
+/* ================= HERO ================= */
+.glance-hero {
+  position: relative;
+  min-height: 110vh;
+  background-image: url("../img/hero1.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  margin-bottom: 140px;
+}
+
+/* ================= OVERLAY ================= */
+.glance-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to left,
+    rgba(0,0,0,0.99),
+    rgba(0,0,0,0.4)
+  );
+}
+
+/* ================= TITLE + DIVIDER (FIXED) ================= */
+.glance-title-wrap {
+  position: absolute;
+  top: 80px;
+  left: 80px;
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  z-index: 3;
+}
+
+/* TITLE */
+.glance-title-wrap h2 {
+  font-size: 65px;
+  line-height: 1.15;
+  font-weight: 600;
+  color: #fff;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.glance-title-wrap h2 span {
+  color: var(--white);
+  text-transform: uppercase;
+}
+
+/* DIVIDER */
+.glance-divider {
+  width: 2px;
+  height: 220px;
+  background: #c2410c;
+}
+
+/* ================= CONTENT WRAPPER ================= */
+.glance-inner {
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 24px;
+  position: relative;
+}
+
+/* ================= RIGHT STATS ================= */
+.glance-right {
+  margin-left: auto;      /* 🔥 nempel kanan */
+  display: flex;
+  flex-direction: column;
+  gap: 42px;
+  text-align: right;
+  margin-top: 80px;
+  top: 80px;
+  right: 80px;
+}
+
+/* STAT ITEM */
+.stat-item {
+  padding: 20px 0;       /* jarak atas bawah tiap stats */
+}
+
+.stat-item h3 {
+  font-size: 60px;
+  margin: 0 0 6px;
+  font-weight: 600;
+  color: #fff;
+  line-height: 1;
+}
+
+.stat-item p {
+  margin: 0;
+  font-size: 14px;
+  letter-spacing: .3px;
+  opacity: .85;
+  color: var(--white);
+}
+
+.news-section {
+  padding: 120px 0;
+  background: #ffffff;   /* 🔥 putih */
+  color: #0b0f14;
+}
+
+.news-header {
+  max-width: 1400px;
+  margin: 0 auto 40px;
+  padding: 0 24px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.news-header h2 {
+  font-size: 48px;
+  font-weight: 500;
+  margin: 0;
+  color: #111;
+}
+
+.arrow-btn.arrow-dark {
+  color: #111; /* warna arrow */
+}
+
+.news-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 24px;
+
+  display: grid;
+  grid-template-columns: 55% 45%;
+  gap: 48px;
+}
+
+.news-left {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.news-item {
+  position: relative;
+  overflow: hidden;
+}
+
+.news-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .6s ease;
+}
+
+/* heights */
+.news-item.featured {
+  height: 350px;
+}
+
+.news-bottom {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+
+.news-bottom .news-item {
+  height: 290px;
+}
+
+/* overlay */
+.news-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0,0,0,0.1),
+    rgba(0,0,0,0.7)
+  );
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  color: #fff;
+}
+
+/* label */
+.news-label {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  background: rgba(0,0,0,.55);
+  padding: 6px 12px;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+/* title */
+.news-overlay h3 {
+  margin: 0;
+  font-weight: 500;
+  font-size: 22px;
+  line-height: 1.3;
+}
+
+
+.news-item:hover img {
+  transform: scale(1.08);
+}
+
+.news-right {
+  display: flex;
+  height: 100%;
+}
+
+/* scroll container */
+.news-scroll {
+  flex: 1;
+  max-height: 720px;
+  overflow-y: auto;
+  padding-right: 12px;
+}
+
+.news-row {
+  display: flex;
+  gap: 16px;
+  padding: 14px 0;
+  text-decoration: none;
+  color: #0b0f14;
+  border-bottom: 1px solid rgba(0,0,0,.08);
+  transition: background .2s ease;
+}
+
+.news-row:hover {
+  background: rgba(0,0,0,.03);
+}
+
+/* image thumb */
+.news-row img {
+  width: 200px;   /* sebelumnya 88px */
+  height: 120px;   /* sebelumnya 64px */
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+/* text */
+.news-row-text h4 {
+  margin: 6px 0 0;
+  font-size: 25px;   /* sebelumnya 15px */
+  line-height: 1.45;
+  font-weight: 500;
+}
+
+.news-row-date {
+  font-size: 12px;
+  opacity: .6;
+}
+
+/* ===============================
+   GEOTHERMAL SECTION – FINAL
+================================ */
+
+.geo-section {
+  background: #fff;
+  padding: 140px 0;
+}
+
+/* WRAPPER */
+.geo-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 24px;
+
+  display: grid;
+  grid-template-columns: 1fr auto;
+  row-gap: 40px;
+}
+
+/* ===== TOP AREA ===== */
+.geo-left h2 {
+  font-size: 48px;
+  line-height: 1.15;
+  margin: 0 0 16px;
+}
+
+.geo-desc {
+  max-width: 420px;
+  font-size: 15px;
+  line-height: 1.7;
+  opacity: .8;
+}
+
+.geo-right {
+  display: flex;
+  align-items: flex-start;
+}
+
+/* ===== BOTTOM CONTENT ===== */
+.geo-content {
+  grid-column: 1 / -1;
+  margin-top: 60px;
+
+  display: grid;
+  grid-template-columns: 30% 70%; /* ✅ 30 : 70 */
+  position: relative;
+}
+
+/* ===== DIVIDER ===== */
+.geo-content::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 30%;               /* divider tepat di batas kolom */
+  width: 1px;
+  height: 70%;
+  background: var(--heat-orange);
+  transform: translateY(-50%);
+}
+
+/* ===============================
+   LEFT – GEO ITEMS
+================================ */
+.geo-locations {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* center vertical */
+  height: 100%;
+
+  align-items: flex-start; /* align kiri */
+  padding-right: 40px;    /* jarak dari divider */
+  gap: 36px;
+}
+
+.geo-item {
+  font-size: 26px;
+  letter-spacing: .5px;
+  cursor: pointer;
+  opacity: .4;
+  transition: opacity .25s ease,
+              color .25s ease,
+              transform .25s ease;
+  text-transform: uppercase;
+}
+
+.geo-item:hover {
+  opacity: .75;
+}
+
+.geo-item.active {
+  opacity: 1;
+  font-weight: 600;
+  color: #c2410c;
+  transform: translateX(6px);
+}
+
+/* ===============================
+   RIGHT – MAP AREA
+================================ */
+.geo-maps {
+  position: relative;
+  width: 100%;
+  min-height: 420px;
+
+  /* center map in right column */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding-left: 80px;   /* jarak aman dari divider */
+}
+
+.geo-map {
+  position: absolute;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity .4s ease,
+              transform .4s ease;
+}
+
+.geo-map.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.geo-map img {
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+}
+
+/* ===============================
+   FOOTER – FINAL
+================================ */
+
+.site-footer {
+  position: relative;
+  min-height: 60vh; /* footer tinggi */
+  background: linear-gradient(
+    135deg,
+    #0f172a 0%,
+    #0b2e2b 50%,
+    #2a0f0a 100%
+  );
+  color: #fff;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* overlay subtle biar lebih premium */
+.site-footer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at top left,
+    rgba(255,255,255,.06),
+    transparent 60%
+  );
+  pointer-events: none;
+}
+
+/* CONTENT */
+.footer-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 120px 24px 80px;
+
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 80px;
+
+  position: relative;
+  z-index: 2;
+}
+
+/* BRAND */
+.footer-brand img {
+  height: 80px;
+  margin-bottom: 24px;
+}
+
+.footer-brand p {
+  max-width: 360px;
+  line-height: 1.7;
+  opacity: .85;
+}
+
+/* LINKS */
+.footer-links h4,
+.footer-contact h4 {
+  font-size: 14px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+
+.footer-links ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-links li {
+  margin-bottom: 14px;
+}
+
+.footer-links a {
+  color: #fff;
+  text-decoration: none;
+  opacity: .75;
+  transition: opacity .25s ease;
+}
+
+.footer-links a:hover {
+  opacity: 1;
+}
+
+/* CONTACT */
+.footer-contact p {
+  margin: 0 0 12px;
+  opacity: .75;
+}
+
+/* BOTTOM */
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,.12);
+  padding: 24px 24px 40px;
+  text-align: center;
+
+  position: relative;
+  z-index: 2;
+}
+
+.footer-bottom p {
+  margin: 0;
+  font-size: 13px;
+  opacity: .7;
+}
